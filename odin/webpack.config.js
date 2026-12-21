@@ -29,7 +29,7 @@ module.exports = (env) => {
     plugins.push(
       new CopyWebpackPlugin({
         patterns: [
-          { from: imagesPath, to: path.join(buildPath, 'images'), force: true }
+          { from: imagesPath, to: 'images', force: true }
         ],
       })
     );
