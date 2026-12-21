@@ -18,7 +18,10 @@ export default function displayTasks(projects, projectIndex = null) {
 	} else {
 		const project = projects[projectIndex];
 		project.sortTodos();
-		taskProjectNameContainer.innerHTML = `from <span class="pn">${project.name}</span> project`;
+		const projectName = document.createElement("span");
+		projectName.className = "pn";
+		projectName.textContent = project.name;
+		taskProjectNameContainer.replaceChildren("from ", projectName, " project");
 		project.todos.forEach((todo, index) => {
 			appendTask(todo, index, tasksContainer);
 		});

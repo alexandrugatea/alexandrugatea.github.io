@@ -175,13 +175,15 @@ export function displayProjects() {
 		projectItem.className = "list-item";
 		if (project.name === "Default") {
 			projectItem.innerHTML = `
-				<button class="project-button" data-index="${projectIndex}"><span>${project.name}</span></button> 
-				<span class="project-description">${project.description}</span>`;
+				<button class="project-button" data-index="${projectIndex}"><span></span></button>
+				<span class="project-description"></span>`;
 		} else {
-			projectItem.innerHTML = `<button class="project-button" data-index="${projectIndex}"><span>${project.name}</span></button>
+			projectItem.innerHTML = `<button class="project-button" data-index="${projectIndex}"><span></span></button>
                                      <button class="delete-project" data-index="${projectIndex}"><span class="icon">delete</span></button>
-                                     <span class="project-description">${project.description}</span>`;
+                                     <span class="project-description"></span>`;
 		}
+		projectItem.querySelector(".project-button span").textContent = project.name;
+		projectItem.querySelector(".project-description").textContent = project.description;
 		projectList.appendChild(projectItem);
 	});
 
@@ -237,7 +239,7 @@ function displayNotes() {
 
 		if (noteIndex === 0) {
 			noteItem.innerHTML = `
-				<p>${note.text}</p>
+				<p></p>
 				<p class="note-date">Added on: ${note.dateAdded}</p>
 				<div class="note-actions default-note">
 					<button class="edit-note icon" data-index="${noteIndex}">Edit</button>
@@ -246,7 +248,7 @@ function displayNotes() {
 			`;
 		} else {
 			noteItem.innerHTML = `
-			<p>${note.text}</p>
+			<p></p>
 			<p class="note-date">Added on: ${note.dateAdded}</p>
 			<div class="note-actions">
 				<button class="edit-note icon" data-index="${noteIndex}">Edit</button>
@@ -255,6 +257,7 @@ function displayNotes() {
 		`;
 		}
 
+		noteItem.querySelector("p").textContent = note.text;
 		notesContainer.appendChild(noteItem);
 
 		// Add event listener for delete note button

@@ -191,15 +191,15 @@ function updateNamesFromLocalStorage() {
 	}
 
 	if (localStorage.getItem("currentPlayer")) {
-		let cp = JSON.parse(localStorage.getItem("currentPlayer"));
-		let cpm = cp.mark;
-
-		gameMessagesContainer.innerHTML = `It's <span> ${cp.name} </span>'s turn to place ${cpm}.`;
+		const cp = JSON.parse(localStorage.getItem("currentPlayer"));
+		displayTurnMessage(cp);
 	}
 }
 
 function displayTurnMessage(player) {
-	gameMessagesContainer.innerHTML = `It's <span> ${player.name} </span>'s turn to place ${player.mark}.`;
+	const playerName = document.createElement("span");
+	playerName.textContent = ` ${player.name} `;
+	gameMessagesContainer.replaceChildren("It's ", playerName, `'s turn to place ${player.mark}.`);
 }
 
 function initGameVsHuman() {
@@ -430,9 +430,11 @@ function switchTurns() {
 
 function addEndGameMessage(player, winner) {
 	if (winner) {
-		gameMessagesContainer.innerHTML = `<span> ${player.name} </span> ${gameMessages.win}`;
+		const playerName = document.createElement("span");
+		playerName.textContent = ` ${player.name} `;
+		gameMessagesContainer.replaceChildren(playerName, ` ${gameMessages.win}`);
 	} else {
-		gameMessagesContainer.innerHTML = `${gameMessages.draw}`;
+		gameMessagesContainer.textContent = gameMessages.draw;
 	}
 }
 

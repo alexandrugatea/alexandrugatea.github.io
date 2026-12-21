@@ -27,8 +27,11 @@ export default function createTaskHTML(todo, index) {
 
 	const nameSpan = document.createElement("span");
 	nameSpan.className = "task-name";
-	nameSpan.innerHTML += todo.name;
-	nameSpan.innerHTML += `<span class="task-project">${todo.projectName}</span>`;
+	nameSpan.textContent = todo.name;
+	const projectNameSpan = document.createElement("span");
+	projectNameSpan.className = "task-project";
+	projectNameSpan.textContent = todo.projectName;
+	nameSpan.appendChild(projectNameSpan);
 
 	const dueDateTimeSpan = document.createElement("span");
 	dueDateTimeSpan.className = "task-date-time";
