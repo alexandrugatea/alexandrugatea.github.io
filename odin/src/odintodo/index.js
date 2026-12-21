@@ -13,6 +13,7 @@ import { showModal, hideModal } from "./js/showHideModals";
 import saveToLocalStorage from "./js/saveToLocalStorage";
 import filterTasksByDate from "./js/filterTasks";
 import displayTasks from "./js/displayTasks";
+import renderNoteDate from "./js/renderNoteDate";
 
 injectModals();
 injectSidebar();
@@ -240,7 +241,7 @@ function displayNotes() {
 		if (noteIndex === 0) {
 			noteItem.innerHTML = `
 				<p></p>
-				<p class="note-date">Added on: ${note.dateAdded}</p>
+				<p class="note-date"></p>
 				<div class="note-actions default-note">
 					<button class="edit-note icon" data-index="${noteIndex}">Edit</button>
 					<button class="delete-note icon" data-index="${noteIndex}">Delete</button>
@@ -249,7 +250,7 @@ function displayNotes() {
 		} else {
 			noteItem.innerHTML = `
 			<p></p>
-			<p class="note-date">Added on: ${note.dateAdded}</p>
+			<p class="note-date"></p>
 			<div class="note-actions">
 				<button class="edit-note icon" data-index="${noteIndex}">Edit</button>
 				<button class="delete-note icon" data-index="${noteIndex}">Delete</button>
@@ -258,6 +259,7 @@ function displayNotes() {
 		}
 
 		noteItem.querySelector("p").textContent = note.text;
+		renderNoteDate(noteItem.querySelector(".note-date"), note.dateAdded);
 		notesContainer.appendChild(noteItem);
 
 		// Add event listener for delete note button
